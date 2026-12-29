@@ -1,48 +1,29 @@
 #include "Model.h"
 #include <cmath>
-Model::Model(double a, double b, double h)
-{ this->a = a;
-this->b = b; 
-this->h = h; 
-}
 
-Model::~Model() 
-{
+LeastSquaresEstimator::LeastSquaresEstimator() = default;
+LeastSquaresEstimator::~LeastSquaresEstimator() = default;
 
-}
-Model11::Model11(double a, double b)
-    
-   : Model(a, b, 0)
-{
+bool LeastSquaresEstimator::fit(const std::vector<Sample>& data) {
+    if (data.size() < 2) {
+        return false;
+    }
 
-}
-double Model11::calculate(double y, double u)
-{ 
-    return a * y + b * u; 
-}
-Model25::Model25(double a, double b) 
-    : Model(a, b, 0)
-{
+    const int n = static_cast<int>(data.size());
+    double sumX = 0.0;
+    double sumY = 0.0;
+    for (int i = 0; i < n; ++i) {
+        sumX += data[i].x;
+        sumY += data[i].y;
+    }
 
-}
-double Model25::calculate(double y, double u)
-{
-    double sign = 0;
-    if (u > 0)
-        sign = 1;
+    const double meanX = sumX / static_cast<double>(n);
+    const double meanY = sumY / static_cast<double>(n);
+    const double delta = std::fabs(meanY - meanX);
+    const int roundedDelta = static_cast<int>(std::lround(delta));
 
-    if (u < 0)
-        sign = -1;
-
-    return a * y + b * sign * (1 - exp(-abs(u)));
-}
-Model39::Model39(double b, double h)
-    : Model(0, b, h)
-{
-
-}
-double Model39::calculate(double y, double u) 
-{
-    return y + h * b * tanh(u);
-
+    a_ = meanX;
+    b_ = meanY;
+    h_ = static_cast<double>(roundedDelta);
+    return true;
 }

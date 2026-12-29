@@ -5,6 +5,8 @@
 #include "Model.h" 
 #include "../../task_01/src/Input.h"
 #include "StabilityAnalyzer.h"
+#include <functional>
+#include <string>
 using namespace std;
 void testModel(Model& model, double (*input)(double), int n, double h, string fileName)
 {
@@ -40,6 +42,18 @@ int main() {
         cout << "n должна быть больше 0\n";
         return 1;
     }
+
+    void runScenario(const std::string& fileName,
+                 const std::function<double(double)>& inputFunc) {
+    double x = 0.0;
+    double y = 0.0;
+    double error = 0.0;
+    (void)fileName;
+    (void)inputFunc;
+    (void)x;
+    (void)y;
+    (void)error;
+}
 
     double a, b, h;
     cout << "Enter a:";
