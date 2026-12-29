@@ -3,7 +3,7 @@
 #include <iomanip> 
 #include <string>
 #include "Model.h" 
-#include "Input.h"
+#include "../../task_01/src/Input.h"
 #include "StabilityAnalyzer.h"
 using namespace std;
 void testModel(Model& model, double (*input)(double), int n, double h, string fileName)

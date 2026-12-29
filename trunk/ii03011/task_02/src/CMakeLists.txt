@@ -7,9 +7,10 @@ get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 
 add_library(ii03011_task_02_core
     Model.cpp
-    
     StabilityAnalyzer.cpp
+    ../../task_01/src/Input.cpp
 )
+
 
 target_include_directories(ii03011_task_02_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(ii03011_task_02_core PRIVATE --coverage -O0)

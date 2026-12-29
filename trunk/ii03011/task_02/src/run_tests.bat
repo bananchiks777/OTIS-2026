@@ -103,13 +103,13 @@ CMAKE = r"""cmake_minimum_required(VERSION 3.14)
 project(task_02 CXX)
 set(CMAKE_CXX_STANDARD 17)
 
-add_library(core src/Input.cpp src/Model.cpp src/StabilityAnalyzer.cpp)
-target_include_directories(core PUBLIC src)
-target_compile_options(core PRIVATE --coverage -O0)
-target_link_libraries(core PUBLIC --coverage)
+add_library(ii03011_task_02_core src/Input.cpp src/Model.cpp src/StabilityAnalyzer.cpp)
+target_include_directories(ii03011_task_02_core PUBLIC src)
+target_compile_options(ii03011_task_02_core PRIVATE --coverage -O0)
+target_link_libraries(ii03011_task_02_core PUBLIC --coverage)
 
-add_executable(app src/main.cpp)
-target_link_libraries(app core)
+add_executable(ii03011_task_02_app src/main.cpp)
+target_link_libraries(ii03011_task_02_app ii03011_task_02_core)
 
 include(FetchContent)
 FetchContent_Declare(googletest
@@ -118,10 +118,10 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(unit_tests test/test_models.cpp test/test_stability.cpp)
-target_link_libraries(unit_tests core GTest::gtest_main)
+add_executable(ii03011_task_02_tests test/test_models.cpp test/test_stability.cpp)
+target_link_libraries(ii03011_task_02_tests ii03011_task_02_core GTest::gtest_main)
 include(GoogleTest)
-gtest_discover_tests(unit_tests)
+gtest_discover_tests(ii03011_task_02_tests)
 """
 open("/content/task_02/CMakeLists.txt", "w").write(CMAKE)
 os.chdir("/content/task_02")
@@ -131,7 +131,7 @@ os.chdir("/content/task_02")
 print("=========== TESTS (ctest) ===========")
 !cd build && ctest 2>&1 | tail -n 6
 print("=========== TESTS (gtest, details) ===========")
-!./build/unit_tests
+!./build/ii03011_task_02_tests
 print("=========== COVERAGE ===========")
 !pip -q install gcovr
 !gcovr -r . --object-directory build --filter src/ --exclude src/main.cpp --print-summary

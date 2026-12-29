@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <cmath>
-#include "Input.h"
+#include "../../task_01/src/Input.h"
 #include "Model.h"
 
 // ---------- входные сигналы ----------
