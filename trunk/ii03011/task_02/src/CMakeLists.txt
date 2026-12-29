@@ -7,7 +7,7 @@ get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 
 add_library(ii03011_task_02_core
     Model.cpp
-    Input.cpp
+    
     StabilityAnalyzer.cpp
 )
 
