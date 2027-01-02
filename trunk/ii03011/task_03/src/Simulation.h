@@ -27,24 +27,32 @@ enum class SimMode {
 /** @brief Параметры симуляции. */
 struct SimConfig {
     PlantType plant = PlantType::Linear;
-    double a = 0.9, b = 1.0;            ///< параметры объекта
-    double kp = 0.5, ki = 0.1, kd = 0.0;
-    double setpoint = 5.0;              ///< заданное значение w
-    double dt = 1.0;                    ///< шаг квантования (для модели 3.9 это h)
-    double y0 = 0.0;  
-    double u0 = 0.0;                    ///< начальное значение управляющего сигнала u(0)                  ///< начальное значение выхода
-    double uMin = -100.0, uMax = 100.0; ///< пределы актуатора
+    double a = 0.9;              ///< параметр объекта a
+    double b = 1.0;              ///< параметр объекта b
+    double kp = 0.5;             ///< пропорциональный коэффициент
+    double ki = 0.1;             ///< интегральный коэффициент
+    double kd = 0.0;             ///< дифференциальный коэффициент
+    double setpoint = 5.0;       ///< заданное значение w
+    double dt = 1.0;             ///< шаг квантования (для модели 3.9 это h)
+    double y0 = 0.0;             ///< начальное значение выхода y(0)
+    double u0 = 0.0;             ///< начальное значение управляющего сигнала u(0)
+    double uMin = -100.0;        ///< нижний предел актуатора
+    double uMax = 100.0;         ///< верхний предел актуатора
     SimMode mode = SimMode::FixedSteps;
-    int n = 100;                        ///< число шагов (режим А)
-    double eps = 0.01;                  ///< допуск по ошибке (режим Б)
-    int holdSteps = 3;                  ///< сколько шагов подряд |e| <= eps
-    int maxSteps = 100000;              ///< защита от бесконечного цикла (режим Б)
+    int n = 100;                 ///< число шагов (режим А)
+    double eps = 0.01;           ///< допуск по ошибке (режим Б)
+    int holdSteps = 3;           ///< сколько шагов подряд |e| <= eps
+    int maxSteps = 100000;       ///< защита от бесконечного цикла (режим Б)
 };
 
 /** @brief Одна строка результатов. */
 struct SimRow {
-    int k;
-    double t, w, y, u, e;
+    int k = 0;
+    double t = 0.0;
+    double w = 0.0;
+    double y = 0.0;
+    double u = 0.0;
+    double e = 0.0;
 };
 
 /** @brief Результат симуляции. */
@@ -70,3 +78,7 @@ void writeTable(std::ostream& out, const std::vector<SimRow>& rows);
 void writeCsv(std::ostream& out, const std::vector<SimRow>& rows);
 
 #endif
+```[cite: 13]
+
+`Simulation.cpp`, `StabilityAnalyzer.cpp`, `StabilityAnalyzer.h` и `visual.py` в приложенном виде критических замечаний из списка PR #279 не содержат (в `StabilityAnalyzer.h` можно при желании убрать лишний `#include <ostream>`, так как там уже есть `<iosfwd>`)[cite: 12, 14, 15, 16]. После замены `Simulation.h`, `main.cpp` и `PidController.cpp` прогоните `run_all.bat`, закоммитьте и запушьте в `task_03`, чтобы проверить новый отчёт SonarCloud[cite: 6, 9, 11, 13].
+

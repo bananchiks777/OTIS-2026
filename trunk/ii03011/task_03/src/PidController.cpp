@@ -15,8 +15,8 @@ PidController::PidController(double kp, double ki, double kd, double dt,
 
 double PidController::update(double e)
 {
-    double du = q0_ * e + q1_ * e1_ + q2_ * e2_;
-    double u = std::clamp(u_ + du, uMin_, uMax_);
+    const double du = q0_ * e + q1_ * e1_ + q2_ * e2_;
+    const double u = std::clamp(u_ + du, uMin_, uMax_);
     e2_ = e1_;
     e1_ = e;
     u_ = u;
@@ -26,5 +26,6 @@ double PidController::update(double e)
 void PidController::reset(double u0)
 {
     u_ = u0;
-    e1_ = e2_ = 0.0;
+    e2_ = 0.0;
+    e1_ = 0.0;
 }
