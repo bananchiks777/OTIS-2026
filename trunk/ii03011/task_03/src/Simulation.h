@@ -78,7 +78,3 @@ void writeTable(std::ostream& out, const std::vector<SimRow>& rows);
 void writeCsv(std::ostream& out, const std::vector<SimRow>& rows);
 
 #endif
-```[cite: 13]
-
-`Simulation.cpp`, `StabilityAnalyzer.cpp`, `StabilityAnalyzer.h` и `visual.py` в приложенном виде критических замечаний из списка PR #279 не содержат (в `StabilityAnalyzer.h` можно при желании убрать лишний `#include <ostream>`, так как там уже есть `<iosfwd>`)[cite: 12, 14, 15, 16]. После замены `Simulation.h`, `main.cpp` и `PidController.cpp` прогоните `run_all.bat`, закоммитьте и запушьте в `task_03`, чтобы проверить новый отчёт SonarCloud[cite: 6, 9, 11, 13].
-
