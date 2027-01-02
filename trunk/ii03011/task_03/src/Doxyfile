@@ -1,0 +1,12 @@
+PROJECT_NAME           = "Task 03 - PID Controller"
+INPUT                  = .
+FILE_PATTERNS          = *.h *.cpp
+OUTPUT_DIRECTORY       = ../doc
+HTML_OUTPUT            = html
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = YES
+RECURSIVE              = NO
+SOURCE_BROWSER         = YES
+USE_MATHJAX            = YES
+QUIET                  = NO
