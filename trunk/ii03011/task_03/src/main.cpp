@@ -1,9 +1,10 @@
 #include <algorithm>
-#include <charconv>
 #include <cmath>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -38,41 +39,39 @@ std::string readLine(std::string_view prompt)
     return std::string(trimView(s));
 }
 
-bool parseDoubleStrict(const std::string& s, double& out)
+std::optional<double> parseDoubleStrict(const std::string& s)
 {
     try {
         std::size_t pos = 0;
         const double v = std::stod(s, &pos);
         if (pos != s.size() || !std::isfinite(v)) {
-            return false;
+            return std::nullopt;
         }
-        out = v;
-        return true;
+        return v;
     } catch (const std::invalid_argument&) {
         // Нечисловой ввод: сообщаем вызывающему коду для повторного запроса.
-        return false;
+        return std::nullopt;
     } catch (const std::out_of_range&) {
         // Значение вне диапазона double: просим повторить ввод.
-        return false;
+        return std::nullopt;
     }
 }
 
-bool parseIntStrict(const std::string& s, int& out)
+std::optional<int> parseIntStrict(const std::string& s)
 {
     try {
         std::size_t pos = 0;
         const int v = std::stoi(s, &pos);
         if (pos != s.size()) {
-            return false;
+            return std::nullopt;
         }
-        out = v;
-        return true;
+        return v;
     } catch (const std::invalid_argument&) {
         // Нецелочисленный ввод: просим повторить ввод.
-        return false;
+        return std::nullopt;
     } catch (const std::out_of_range&) {
         // Значение вне диапазона int: просим повторить ввод.
-        return false;
+        return std::nullopt;
     }
 }
 
@@ -81,9 +80,8 @@ double readDouble(std::string_view prompt, double lo = -1e12, double hi = 1e12)
     while (true) {
         std::string s = readLine(prompt);
         std::replace(s.begin(), s.end(), ',', '.');
-        double v = 0.0;
-        if (parseDoubleStrict(s, v) && v >= lo && v <= hi) {
-            return v;
+        if (const auto v = parseDoubleStrict(s); v && *v >= lo && *v <= hi) {
+            return *v;
         }
         std::cout << "  Некорректный ввод, повторите.\n";
     }
@@ -93,9 +91,8 @@ int readInt(std::string_view prompt, int lo, int hi)
 {
     while (true) {
         const std::string s = readLine(prompt);
-        int v = 0;
-        if (parseIntStrict(s, v) && v >= lo && v <= hi) {
-            return v;
+        if (const auto v = parseIntStrict(s); v && *v >= lo && *v <= hi) {
+            return *v;
         }
         std::cout << "  Введите целое число от " << lo << " до " << hi << ".\n";
     }
